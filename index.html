@@ -251,11 +251,11 @@
     <div class="row">
       <div class="card about-card">
         <h3>Who I am</h3>
-        <p>Catalan by birth, born in Barcelona and now living in Vilanova i la Geltrú with my family. I work remotely with teams abroad, and I'm a dad of three, which is a project of its own.</p>
+        <p>Catalan by birth, born in Barcelona and now living in Vilanova i la Geltrú with my family. I have also lived in Dublin and Hamburg, but nothing compares to living in Vilanova. I work remotely with teams abroad, and I'm a dad of three, which is a project of its own.</p>
       </div>
       <div class="card about-card">
         <h3>Interests</h3>
-        <p>Spending time with my three kids and my family, which is the best project I have. I also volunteer with Camps Traus, a local association, on cultural projects like the music festival El Tinglado and the celebrations in Vilanova i la Geltrú. I love digital projects: sharing the whole development process, understanding a problem and building a solution people actually use. And I care about sustainability, because I want to leave a better world for my kids.</p>
+        <p>Spending time with my three kids and my family, which is the best project I have. I also like collaborating with social activities that connect people through a shared project. Outside my professional field, which fulfils me, I volunteer with Canpistraus, a local association, on cultural projects like the music festival El Tinglado and the celebrations in Vilanova i la Geltrú. I love digital projects: sharing the whole development process, understanding a problem and building a solution people actually use. And I care about sustainability, because I want to leave a better world for my kids.</p>
       </div>
       <div class="card about-card">
         <h3>Right now</h3>
@@ -270,7 +270,7 @@
         <p class="eyebrow" style="margin-bottom: 8px;">A project for playing around</p>
         <h2 class="section-title" style="margin: 0;">Useless Apps</h2>
       </div>
-      <p class="muted" style="max-width: 460px;">Everyday apps that could exist, built without any intention of selling them. They're a way to test the tools we have today: automation, agents and, above all, how complex each use case really is.</p>
+      <p class="muted" style="max-width: 460px;">Useless Apps is a personal project where I test new ways of working with artificial intelligence. I want to learn how to use it well and get the most out of it. Along the way I document what I learn and share possible iterations, so you can also see how I work.</p>
     </header>
 
     <div class="section-head">
@@ -335,20 +335,54 @@
           <section><h2>Context</h2><p data-edit="02-context">Parents spend many nights guessing why the baby is crying.</p></section>
           <section><h2>Problem it solves</h2><p data-edit="02-problem">Guessing is slow and stressful, and crying is often the only signal a baby can give.</p></section>
           <section><h2>Proposed solution</h2><p data-edit="02-solution">A microphone listens to the cry, a classifier labels the most likely cause, and the app suggests what to check first.</p></section>
+          <div style="border-top:2px solid #161616; padding-top:20px">
+          <h2 style="font-family:'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif; font-size:28px; margin:0 0 12px; font-weight:700">V1.0 · Cry Log</h2>
+          <p style="margin:0 0 12px"><strong>Cry Log: a local-first cry log that learns from your ratings</strong></p>
+          <h3 style="margin:16px 0 8px; font-size:20px">What it is</h3>
+          <p style="margin:0">A free web app, with no backend, for recording a baby's cries, measuring them and getting checks to try. Everything stays on the phone: audio, context and ratings never leave the browser.</p>
+          <h3 style="margin:16px 0 8px; font-size:20px">What we did</h3>
+          <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px">
+            <li>Research: we reviewed studies and datasets on infant crying to see whether hunger and tiredness can be told apart from sound.</li>
+            <li>Dataset: we used Donate-a-Cry (ODbL licence, with attribution). We set aside any data without a clear licence.</li>
+            <li>App: a three-step flow (record, optional context, result), a Performance tab and a How it works tab.</li>
+            <li>Result screen: it describes the cry using measurements from the audio file (length, loudness and whether the crying is continuous). It states clearly that sound alone cannot identify the cause. Below that, it shows checks to rate with thumbs up or down.</li>
+            <li>Publishing: the app is on GitHub Pages, and the repository is public.</li>
+            <li>Design: we built a canvas with the flow screens (record, recording, results, context and performance) and a clickable version at /flow/.</li>
+          </ul>
+          <details style="margin:0"><summary style="cursor:pointer; font-weight:600; color:#0f62fe; margin:16px 0 0">Read more</summary>
+          <h3 style="margin:16px 0 8px; font-size:20px">What we learned</h3>
+          <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px">
+            <li>On Donate-a-Cry, classifying hunger versus tiredness performs at chance level (balanced accuracy 0.50). There are very few tiredness samples: 24 out of 406.</li>
+            <li>A larger dataset (EnesBabyCries1, 39,201 cries) does not solve it either. Accuracy for cry cause is 36%, against 33% by chance. Human listeners also performed at chance.</li>
+            <li>Baby2020 is the most relevant dataset (hungry, sleepy and awake), but we do not yet know its licence. We have written to Dr. Chunyan Ji to ask.</li>
+          </ul>
+          <h3 style="margin:16px 0 8px; font-size:20px">What is still pending</h3>
+          <ol style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px">
+            <li>Telling cry types apart. The data we have is not enough to do this reliably. We need the answer on Baby2020, or another source.</li>
+            <li>Learning from feedback. At the moment, the thumbs up and down ratings only change the order of the checks (Thompson sampling). They do not feed any model that classifies the cry, because there is none yet. The goal is that, once there are enough ratings and data, feedback helps tune that model, and only if it beats the simple estimate on the user's own data.</li>
+          </ol>
+          <h3 style="margin:16px 0 8px; font-size:20px">Links</h3>
+          <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px">
+            <li>App: <a href="https://albertpalau1.github.io/cry-app/" target="_blank" rel="noopener" style="color:#0f62fe">https://albertpalau1.github.io/cry-app/</a></li>
+            <li>Flow screens: <a href="https://albertpalau1.github.io/cry-app/flow/" target="_blank" rel="noopener" style="color:#0f62fe">https://albertpalau1.github.io/cry-app/flow/</a></li>
+            <li>Repository: <a href="https://github.com/albertpalau1/cry-app" target="_blank" rel="noopener" style="color:#0f62fe">https://github.com/albertpalau1/cry-app</a></li>
+          </ul>
+          </details>
+        </div>
         </div>
         <aside class="prd-side">
           <div class="card">
-            <p class="muted" style="font-weight: 600; margin-bottom: 12px;">Complexity · High complexity</p>
+            <p class="muted" style="font-weight: 600; margin-bottom: 12px;">Complexity · Mid-High complexity</p>
             <div class="meter" role="img" aria-label="Complexity 5 of 5"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
             <p style="font-size: 15px;" data-edit="02-complexity">High. Needs labelled audio, a classifier that works in noisy homes and careful wording to avoid medical claims. Months.</p>
           </div>
           <div class="card">
             <p class="muted" style="font-weight: 600; margin-bottom: 12px;">Planned stack</p>
-            <p style="font-size: 15px;" data-edit="02-stack">Audio capture · Audio classification model · Mobile notifications</p>
+            <p style="font-size: 15px;" data-edit="02-stack">Audio Capture · Audio Classification Model · Learning Based on Feedback</p>
           </div>
           <div class="dark">
             <h2>Why it's a dead-end idea</h2>
-            <p data-edit="02-why">Because a baby's cry is not a language, and an app that claims to translate it is useless by design.</p>
+            <p data-edit="02-why">Because there is no confirmed scientific basis yet that supports the validity of this idea. Several studies have been done, but none has settled it. It will probably not be fully good, but it is something to test these different integrations.</p>
           </div>
         </aside>
       </div>
@@ -359,27 +393,28 @@
         <p class="eyebrow">PRD · Idea 03 · <span data-edit="03-status">Idea</span></p>
         <p style="margin:12px 0 0"><button type="button" class="edit-btn prd-edit" data-on="0">Edit this PRD</button></p>
         <h1 data-edit="03-title">Christmas gift notifier</h1>
-        <p class="subtitle" data-edit="03-subtitle">One photo, one notification, and the gift is no longer a surprise.</p>
+        <p class="subtitle" data-edit="03-subtitle">Ho ho ho! One family member buys all the little gifts, everybody else pays them back, and nobody doubles the presents under the tree.</p>
       </header>
       <div class="prd-body">
         <div class="prd-main">
-          <section><h2>Context</h2><p data-edit="03-context">Christmas wish lists end up scattered across notes, chats and camera rolls.</p></section>
-          <section><h2>Problem it solves</h2><p data-edit="03-problem">Nobody knows which gift is already taken, so people buy duplicates or nothing at all.</p></section>
-          <section><h2>Proposed solution</h2><p data-edit="03-solution">The user photographs a gift, picks a person, and that person gets a notification with the photo and a buy link.</p></section>
+          <section><h2>Context</h2><p data-edit="03-context">In Catalan tradition the kids get lots of small presents, and many family members buy them. Without coordination, the same gift ends up bought two or three times.</p></section>
+          <section><h2>Problem it solves</h2><p data-edit="03-problem">Nobody knows who is buying what, so duplicates happen, receipts get lost and money is chased after Christmas.</p></section>
+          <section><h2>Proposed solution</h2><p data-edit="03-solution">One shared page where each family member claims the gifts they will buy. One person buys everything, each gift links to the product (for example on Amazon), and everyone can see how much they owe the buyer.</p></section>
+          
         </div>
         <aside class="prd-side">
           <div class="card">
             <p class="muted" style="font-weight: 600; margin-bottom: 12px;">Complexity · Low complexity</p>
             <div class="meter" role="img" aria-label="Complexity 1 of 5"><span class="on"></span><span></span><span></span><span></span><span></span></div>
-            <p style="font-size: 15px;" data-edit="03-complexity">Low. Photo upload, a contact list and push notifications. A weekend.</p>
+            <p style="font-size: 15px;" data-edit="03-complexity">Low to medium. Product links, a shared list and payment tracking. Days to a couple of weeks.</p>
           </div>
           <div class="card">
             <p class="muted" style="font-weight: 600; margin-bottom: 12px;">Planned stack</p>
-            <p style="font-size: 15px;" data-edit="03-stack">Mobile camera · Push notifications · Shared list storage</p>
+            <p style="font-size: 15px;" data-edit="03-stack">Retailer APIs to show products on a web page · Shared gift list · Payment tracking</p>
           </div>
           <div class="dark">
             <h2>Why it's a dead-end idea</h2>
-            <p data-edit="03-why">Because the whole point of a gift is the surprise, and this app ends the surprise the moment you press send.</p>
+            <p data-edit="03-why">Because there are already many similar solutions, so it is hard to stand out. It is still a fun way to test retailer integrations.</p>
           </div>
         </aside>
       </div>
@@ -397,6 +432,7 @@
           <section><h2>Context</h2><p data-edit="04-context">Distributors order stock based on gut feeling and last year's numbers.</p></section>
           <section><h2>Problem it solves</h2><p data-edit="04-problem">Overstock ties up cash, stockouts lose sales, and most small distributors have no forecasting tools.</p></section>
           <section><h2>Proposed solution</h2><p data-edit="04-solution">Import the sales history, model demand by product and season, and suggest order quantities with a confidence range.</p></section>
+          
         </div>
         <aside class="prd-side">
           <div class="card">
@@ -428,6 +464,7 @@
           <section><h2>Context</h2><p data-edit="05-context">Children are sometimes left in parked cars, often by accident, and a quick check can prevent it.</p></section>
           <section><h2>Problem it solves</h2><p data-edit="05-problem">A parent forgets the child is in the back seat, and the car gives no reminder.</p></section>
           <section><h2>Proposed solution</h2><p data-edit="05-solution">When the car stops, the app asks for a check if it detects a passenger, and alerts a second contact if the phone leaves the car.</p></section>
+          
         </div>
         <aside class="prd-side">
           <div class="card">
@@ -459,6 +496,7 @@
           <section><h2>Context</h2><p data-edit="06-context">Interns are assigned by who is free, not by who fits.</p></section>
           <section><h2>Problem it solves</h2><p data-edit="06-problem">Skills and project needs are not compared, so interns end up on tasks they cannot do well.</p></section>
           <section><h2>Proposed solution</h2><p data-edit="06-solution">Each project lists its needs, each intern lists their skills, and an agent ranks the matches and explains why.</p></section>
+          
         </div>
         <aside class="prd-side">
           <div class="card">
@@ -490,6 +528,7 @@
           <section><h2>Context</h2><p data-edit="01-context">When a couple separates, sharing out belongings is a negotiation about feelings as much as about things.</p></section>
           <section><h2>Problem it solves</h2><p data-edit="01-problem">Items get fought over emotionally, not by value. One side often feels they lost, even when the totals look even.</p></section>
           <section><h2>Proposed solution</h2><p data-edit="01-solution">Every item in the home is photographed and given an estimated value and a score. Both people pick in turns, and the app keeps running totals so the split stays balanced.</p></section>
+          
         </div>
         <aside class="prd-side">
           <div class="card">
